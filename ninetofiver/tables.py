@@ -512,19 +512,22 @@ class UserRangeInfoTable(BaseTable):
             if record['user'].id not in users:
                 users.append(record['user'].id)
 
-        return format_html(('<a class="button" href="%(url)s?' +
-                            'timesheet__user__id__exact=%(user)s&' +
-                            'timesheet__year=%(year)s&' +
-                            'timesheet__month=%(month)s&' +
-                            'date__range__lte=%(end_date)s&' +
-                            'date__range__gte=%(start_date)s">All performances</a>') % {
-            'url': reverse('admin:ninetofiver_performance_changelist'),
-            'user': users[0],
-            'year': dates[0].year,
-            'month': dates[0].month,
-            'start_date': min(dates).strftime('%Y-%m-%d'),
-            'end_date': max(dates).strftime('%Y-%m-%d'),
-        })
+        if users and dates:
+            return format_html(('<a class="button" href="%(url)s?' +
+                                'timesheet__user__id__exact=%(user)s&' +
+                                'timesheet__year=%(year)s&' +
+                                'timesheet__month=%(month)s&' +
+                                'date__range__lte=%(end_date)s&' +
+                                'date__range__gte=%(start_date)s">All performances</a>') % {
+                'url': reverse('admin:ninetofiver_performance_changelist'),
+                'user': users[0],
+                'year': dates[0].year,
+                'month': dates[0].month,
+                'start_date': min(dates).strftime('%Y-%m-%d'),
+                'end_date': max(dates).strftime('%Y-%m-%d'),
+            })
+
+        return format_html('')
 
     actions = tables.Column(accessor='date', orderable=False, exclude_from_export=True,
                             footer=render_actions_footer)

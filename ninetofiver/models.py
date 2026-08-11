@@ -625,7 +625,7 @@ class LeaveDate(BaseModel):
         .exclude(leave__status=STATUS_REJECTED)
         .filter(
             models.Q(leave__user=self.leave.user) &
-            models.Q(starts_at__lte=self.ends_at, ends_at__gte=self.starts_at)
+            models.Q(starts_at__lt=self.ends_at, ends_at__gt=self.starts_at)
         ))
 
         if self.pk:
